@@ -16,4 +16,20 @@ class ProductService
    {
         return Product::find($id);
    }
+
+   public function create(array $data): Product
+   {
+    return Product::create($data);
+   }
+
+   public function update(Product $product, array $data): Product
+   {
+    $product->update($data);
+
+    return $product;
+   }
+
+   public function delete(Product $product) {
+    return $product->delete() === true;
+   }
 }

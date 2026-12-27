@@ -10,3 +10,6 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{id}', [productController::class, 'show'])->whereNumber('id');
+Route::post('/products', [ProductController::class, 'store']);
+Route::patch('/products/{id}', [ProductController::class, 'update'])->whereNumber('id');
+Route::delete('/products/{id}', [ProductController::class, 'destroy'])->whereNumber('id');

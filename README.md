@@ -57,3 +57,30 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Local Development
+
+The application runs locally on macOS, while MySQL 9.7 LTS
+runs in Docker with a persistent volume.
+
+### Start
+
+Ensure Docker Desktop is running.
+
+```bash
+docker start mini-shop-mysql
+php artisan serve
+```
+
+API: `http://127.0.0.1:8000/api/products`
+
+### Stop
+
+Stop the Laravel development server using `Ctrl+C`.
+
+```bash
+docker stop mini-shop-mysql
+```
+
+Database data is preserved in the `mini_shop_mysql_data` volume
+after stopping the container.
